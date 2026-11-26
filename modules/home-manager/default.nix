@@ -16,7 +16,20 @@ let
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      settings."*".AddKeysToAgent = "yes";
+      settings."*" = {
+        AddKeysToAgent = "yes";
+        ForwardAgent = "no";
+      };
+      extraConfig = ''
+        Host halupie
+          HostName 192.168.29.123
+          User piman
+
+        Host desktop
+          HostName 192.168.29.176
+          User halucineight
+          ProxyJump halupie
+      '';
     };
   };
 in

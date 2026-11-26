@@ -12,12 +12,21 @@
   networking.firewall.enable = true;
   networking.firewall = {
     extraInputRules = ''
-      ip saddr { 192.168.29.54 } tcp dport {8080,3001} accept
+      ip saddr 192.168.29.123 tcp dport 22 accept
+      ip saddr { 192.168.29.54 } tcp dport { 8080, 3001 } accept
     '';
   };
   networking.nftables.enable = true;
 
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      AllowAgentForwarding = "no";
+    };
+  };
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
