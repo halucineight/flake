@@ -1,4 +1,4 @@
-# resktop machine-specific configuration
+# desktop machine-specific configuration
 {
   config,
   pkgs,
@@ -8,6 +8,7 @@
 }:
 
 {
+
   networking.hostName = "desktop";
   networking.firewall.enable = true;
   networking.firewall = {
@@ -45,19 +46,7 @@
     ./modules/sniffnet/default.nix
   ];
 
-  #Packages and services specific to this computer will go here:
-  #If the list gets too long I'll create a new file
-  environment.systemPackages = with pkgs; [
-    nvtopPackages.nvidia
-    gimp
-    python313
-    localsend
-    nixos-firewall-tool
-    losslesscut-bin
-    bubblewrap
-    brave
-    handbrake
-  ];
+  environment.systemPackages = import ./packages.nix { inherit pkgs; };
 
   services.hardware.deepcool-digital-linux = {
     enable = true;
