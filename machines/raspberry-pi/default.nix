@@ -34,6 +34,7 @@
   };
 
   nix.settings = {
+    trusted-users = [ "piman" ];
     experimental-features = [
       "nix-command"
       "flakes"
