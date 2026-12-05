@@ -2,7 +2,7 @@
 
 with pkgs;
 [
-  nvtopPackages.nvidia
+  nvtop
   gimp
   python313
   localsend
