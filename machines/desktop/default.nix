@@ -27,7 +27,15 @@
       KbdInteractiveAuthentication = false;
       AllowAgentForwarding = "no";
     };
+
+    extraConfig = ''
+      Match localaddress 127.0.0.1,::1
+        PasswordAuthentication yes
+    '';
   };
+
+  security.pam.services.sshd.unixAuth = lib.mkForce true;
+  security.pam.services.sshd.logFailures = true;
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
