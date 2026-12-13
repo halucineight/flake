@@ -17,6 +17,11 @@
   programs.zsh.enable = true;
   users.users.halucineight.shell = pkgs.zsh;
 
+  programs.nh = {
+    enable = true;
+    flake = "/home/halucineight/flake";
+  };
+
   time.timeZone = "Etc/UTC";
 
   system.stateVersion = "25.05";
