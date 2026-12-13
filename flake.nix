@@ -8,6 +8,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,6 +47,7 @@
       self,
       nixpkgs,
       disko,
+      nixos-wsl,
       home-manager,
       quickshell,
       dotfiles,
@@ -68,6 +74,17 @@
     in
     {
       nixosConfigurations = {
+        wsl = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit self;
+          };
+          modules = [
+            nixos-wsl.nixosModules.default
+            ./machines/wsl
+          ];
+        };
+
         raspberry-pi = nixpkgs.lib.nixosSystem {
           system = "aarch64-linux";
           modules = [ ./machines/raspberry-pi ];
