@@ -19,6 +19,7 @@ in
 
   programs.zsh.enable = true;
   users.users.halucineight.shell = pkgs.zsh;
+  users.users.halucineight.linger = true;
 
   programs.nh = {
     enable = true;
