@@ -7,6 +7,45 @@
 
 let
   cfg = localConfig.modules or { };
+
+  shellPackages = {
+    elixir = with pkgs; [
+      elixir
+      erlang
+      tailwindcss_4
+      esbuild
+      rebar3
+      inotify-tools
+      pgcli
+      elixir-ls
+      tailwindcss-language-server
+    ];
+
+    rust = with pkgs; [
+      cargo
+      clippy
+      rust-analyzer
+      rustc
+      rustfmt
+      mdbook
+      rustup
+      probe-rs-tools
+      cargo-generate
+    ];
+
+    dotnet = with pkgs; [
+      dotnet-sdk_10
+      dotnet-aspnetcore_10
+      dotnet-runtime_10
+    ];
+
+    nodejs = with pkgs; [
+      nodejs
+      pnpm
+    ];
+  };
+
+  mkShell = name: pkgs.mkShell { packages = shellPackages.${name}; };
 in
 {
   module = {
@@ -26,48 +65,28 @@ in
         default = false;
         description = "Enable dotnet devshell";
       };
+      modules.enableNodejsDevShell = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Enable Nodejs devshell";
+      };
     };
   };
 
   devShells =
     { }
     // lib.optionalAttrs cfg.enableElixirDevShell {
-      elixir = pkgs.mkShell {
-        packages = with pkgs; [
-          elixir
-          erlang
-          tailwindcss_4
-          esbuild
-          rebar3
-          inotify-tools
-          pgcli
-          elixir-ls
-          tailwindcss-language-server
-        ];
-      };
+      elixir = mkShell "elixir";
     }
     // lib.optionalAttrs cfg.enableRustDevShell {
-      rust = pkgs.mkShell {
-        packages = with pkgs; [
-          cargo
-          clippy
-          rust-analyzer
-          rustc
-          rustfmt
-          mdbook
-          rustup
-          probe-rs-tools
-          cargo-generate
-        ];
-      };
+      rust = mkShell "rust";
     }
     // lib.optionalAttrs cfg.enableDotNetDevShell {
-      dotnet = pkgs.mkShell {
-        packages = with pkgs; [
-          dotnet-sdk_10
-          dotnet-aspnetcore_10
-          dotnet-runtime_10
-        ];
-      };
+      dotnet = mkShell "dotnet";
+    }
+    // lib.optionalAttrs cfg.enableNodejsDevShell {
+      nodejs = mkShell "nodejs";
     };
+
+  inherit shellPackages;
 }

@@ -12,6 +12,8 @@
 
   modules.enableDotNetDevShell = false;
 
+  modules.enableNodejsDevShell = false;
+
   services.enableMullvad = false;
 
   modules.enablePodman = false;
