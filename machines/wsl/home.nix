@@ -14,6 +14,13 @@
 
   programs.home-manager.enable = true;
 
+  #for one-off stuff
+  home.file.".config/nixpkgs/config.nix".text = ''
+    {
+      allowUnfree = true;
+    }
+  '';
+
   home.packages = with pkgs; [
     tmux
     neovim
