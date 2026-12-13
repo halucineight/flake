@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   dotfiles,
   gruvboxTmux,
   ...
@@ -58,6 +59,12 @@
     sessionVariables = {
       EDITOR = "nvim";
     };
+
+    initContent = lib.mkAfter ''
+      if command -v tmux > /dev/null && [[ -z "$TMUX" ]] && [[ -o interactive ]]; then
+        exec tmux new-session -A -s main
+      fi
+    '';
 
     oh-my-zsh = {
       enable = true;
