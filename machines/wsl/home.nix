@@ -40,6 +40,7 @@
     vscode-langservers-extracted
     rust-analyzer
     elixir-ls
+    github-cli
   ];
 
   home.file.".config/tmux/tmux.conf".source = "${dotfiles}/tmux/.config/tmux/tmux.conf";
