@@ -21,6 +21,17 @@
     ripgrep
     htop
     tree
+    gcc
+    gnumake42
+    libgcc
+    tree-sitter
+    lua-language-server
+    stylua
+    nixd
+    nixfmt
+    vscode-langservers-extracted
+    rust-analyzer
+    elixir-ls
   ];
 
   home.file.".config/tmux/tmux.conf".source = "${dotfiles}/tmux/.config/tmux/tmux.conf";
