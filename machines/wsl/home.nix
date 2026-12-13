@@ -41,6 +41,10 @@
     rust-analyzer
     elixir-ls
     github-cli
+    nodejs_latest
+    dotnet-aspnetcore_10
+    dotnet-runtime_10
+    dotnet-sdk_10
   ];
 
   home.file.".config/tmux/tmux.conf".source = "${dotfiles}/tmux/.config/tmux/tmux.conf";
