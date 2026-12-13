@@ -77,11 +77,26 @@
         wsl = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit self;
+            inherit
+              self
+              dotfiles
+              gruvboxTmux
+              ;
           };
           modules = [
             nixos-wsl.nixosModules.default
+            home-manager.nixosModules.home-manager
             ./machines/wsl
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = {
+                  inherit dotfiles gruvboxTmux;
+                };
+                users.halucineight.imports = [ ./machines/wsl/home.nix ];
+              };
+            }
           ];
         };
 

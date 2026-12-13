@@ -14,6 +14,9 @@
 
   networking.hostName = "wsl";
 
+  programs.zsh.enable = true;
+  users.users.halucineight.shell = pkgs.zsh;
+
   time.timeZone = "Etc/UTC";
 
   system.stateVersion = "25.05";

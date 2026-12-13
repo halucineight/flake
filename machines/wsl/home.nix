@@ -1,0 +1,74 @@
+{
+  config,
+  pkgs,
+  dotfiles,
+  gruvboxTmux,
+  ...
+}:
+
+{
+  home.stateVersion = "25.11";
+
+  home.enableNixpkgsReleaseCheck = false;
+
+  programs.home-manager.enable = true;
+
+  home.packages = with pkgs; [
+    tmux
+    neovim
+    yazi
+    fastfetch
+    ripgrep
+    htop
+    tree
+  ];
+
+  home.file.".config/tmux/tmux.conf".source = "${dotfiles}/tmux/.config/tmux/tmux.conf";
+  home.file.".config/tmux/plugins/tmux-gruvbox".source = "${gruvboxTmux}";
+
+  home.file.".config/nvim".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/nvim/.config/nvim";
+
+  home.file.".config/yazi".source = "${dotfiles}/yazi/.config/yazi";
+
+  home.file.".config/fastfetch".source = "${dotfiles}/fastfetch/.config/fastfetch";
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
+  programs.zsh = {
+    enable = true;
+
+    enableCompletion = true;
+    autosuggestion.enable = true;
+
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
+
+    oh-my-zsh = {
+      enable = true;
+      theme = "robbyrussell";
+      plugins = [
+        "git"
+        "sudo"
+        "command-not-found"
+      ];
+    };
+
+    plugins = [
+      {
+        name = "zsh-autosuggestions";
+        src = pkgs.zsh-autosuggestions;
+        file = "share/zsh-autosuggestions/zsh-autosuggestions.zsh";
+      }
+      {
+        name = "zsh-completions";
+        src = pkgs.zsh-completions;
+        file = "share/zsh-completions/zsh-completions.plugin.zsh";
+      }
+    ];
+  };
+}
