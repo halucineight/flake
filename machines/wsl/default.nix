@@ -10,6 +10,8 @@
     defaultUser = "halucineight";
   };
 
+  security.sudo.wheelNeedsPassword = true;
+
   networking.hostName = "wsl";
 
   time.timeZone = "Etc/UTC";
