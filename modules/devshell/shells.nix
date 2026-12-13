@@ -88,5 +88,7 @@ in
       nodejs = mkShell "nodejs";
     };
 
+  allDevShells = lib.mapAttrs (_name: packages: pkgs.mkShell { packages = packages; }) shellPackages;
+
   inherit shellPackages;
 }

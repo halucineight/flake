@@ -62,11 +62,17 @@
         inherit system;
         inherit overlays;
       };
-      localConfig = import ./local.nix {
-        config = { };
-        lib = nixpkgs.lib;
-        inherit pkgs;
-      };
+
+      hasLocalConfig = builtins.pathExists ./local.nix;
+      localConfig =
+        if hasLocalConfig then
+          import ./local.nix {
+            config = { };
+            lib = nixpkgs.lib;
+            inherit pkgs;
+          }
+        else
+          { };
       devShellConfig = import ./modules/devshell/shells.nix {
         lib = nixpkgs.lib;
         inherit pkgs localConfig;
@@ -143,7 +149,8 @@
 
       };
 
-      devShells.${system} = devShellConfig.devShells;
+      devShells.${system} =
+        if hasLocalConfig then devShellConfig.devShells else devShellConfig.allDevShells;
     };
 
 }
