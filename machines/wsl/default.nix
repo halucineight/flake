@@ -1,8 +1,5 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
-let
-  devshell = import ./devshell.nix { inherit lib pkgs; };
-in
 {
   imports = [
     ../../nix.nix
@@ -30,12 +27,9 @@ in
 
   system.stateVersion = "25.05";
 
-  environment.systemPackages =
-    with pkgs;
-    [
-      git
-      vim
-      curl
-    ]
-    ++ devshell.devShellPackages;
+  environment.systemPackages = with pkgs; [
+    git
+    vim
+    curl
+  ];
 }
